@@ -23,6 +23,13 @@
       .chat-flow .bubble.ai { border-width: 1px !important; }
       .summary-card { padding: 13px 15px !important; margin-top: 14px !important; border-width: 1.5px !important; }
       .typing { display: none !important; }
+      .nav-burger { display: none !important; }
+      @media (max-width: 939px) {
+        .nav { flex-wrap: wrap; }
+        .nav-links { position: static !important; max-height: none !important; overflow: visible !important; transform: none !important; flex-wrap: wrap; box-shadow: none; border-bottom: 0; padding: 4px 0 0; pointer-events: auto !important; }
+        .nav-links a, .nav-cta-mobile { opacity: 1 !important; transform: none !important; }
+        .nav-cta-mobile { display: inline-flex !important; }
+      }
     </style></noscript>
     <title>Deskly AI for Real Estate — AI Call &amp; Text Agent for Lead Response</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,16 +115,36 @@
         backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
-      .nav { display: flex; align-items: center; gap: 18px; padding-top: 12px; padding-bottom: 12px; }
-      .nav-links { display: none; gap: 4px; margin-left: auto; }
-      .nav-links a {
-        color: var(--ink2); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      .nav { display: flex; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+      .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+      .nav-links a:not(.btn) {
+        color: var(--ink2); text-decoration: none; font-weight: 600; font-size: 0.95rem; white-space: nowrap;
         padding: 10px 12px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 2.75rem;
       }
-      .nav-links a:hover { color: var(--ink); background: var(--grn-soft); }
-      .nav .btn { margin-left: auto; }
-      .nav-links + .btn { margin-left: 0; }
-      .nav .theme-toggle + .btn { margin-left: 0; }
+      .nav-links a:not(.btn):hover { color: var(--ink); background: var(--grn-soft); }
+      .nav-links .nav-cta-mobile { display: none; }
+
+      /* ---------- Hamburger button (animates into an X) ---------- */
+      .nav-burger {
+        display: none; flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0;
+        place-items: center; cursor: pointer; border-radius: 12px;
+        background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .nav-burger:hover { border-color: var(--grn); color: var(--grn); }
+      .nav-burger:focus-visible { outline: 2px solid var(--grn); outline-offset: 2px; }
+      .burger-box { position: relative; display: block; width: 20px; height: 14px; }
+      .burger-box span {
+        position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
+        background: currentColor;
+        transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.18s ease;
+      }
+      .burger-box span:nth-child(1) { top: 0; }
+      .burger-box span:nth-child(2) { top: 6px; }
+      .burger-box span:nth-child(3) { top: 12px; }
+      header.site.nav-open .burger-box span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      header.site.nav-open .burger-box span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+      header.site.nav-open .burger-box span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
       /* ---------- Theme toggle ---------- */
       .theme-toggle {
         flex: none; width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
@@ -132,12 +159,45 @@
       .theme-toggle .icon-moon { display: block; }
       :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
       :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-      @media (max-width: 759px) { .theme-toggle { margin-left: auto; } }
-      @media (max-width: 520px) { .theme-toggle { width: 40px; height: 40px; min-height: 40px; } }
-      @media (min-width: 760px) { .nav-links { display: flex; } }
+      /* ---------- Mobile nav: animated slide-down panel ---------- */
+      @media (max-width: 939px) {
+        .nav-burger { display: grid; }
+        .nav .nav-cta { display: none; }
+        .theme-toggle { margin-left: auto; }
+        .nav-links {
+          position: absolute; top: 100%; left: 0; right: 0; z-index: 49;
+          flex-direction: column; align-items: stretch; gap: 2px; margin-left: 0;
+          background: var(--bg); border-bottom: 0 solid var(--line);
+          padding: 0 20px; max-height: 0; overflow: hidden;
+          box-shadow: 0 28px 44px -26px rgba(13, 70, 50, 0.4);
+          transform: translateY(-8px); pointer-events: none;
+          transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), padding 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-bottom-width 0.38s ease;
+        }
+        header.site.nav-open .nav-links {
+          max-height: 480px; padding: 12px 20px 18px; transform: translateY(0);
+          border-bottom-width: 1px; pointer-events: auto;
+        }
+        .nav-links a:not(.btn) {
+          font-size: 1.05rem; padding: 13px 12px; border-radius: 10px;
+          transform: translateY(8px);
+          transition: transform 0.3s ease;
+        }
+        .nav-links .nav-cta-mobile {
+          display: inline-flex; margin-top: 10px;
+          transform: translateY(8px);
+          transition: transform 0.3s ease;
+        }
+        header.site.nav-open .nav-links a, header.site.nav-open .nav-cta-mobile { transform: translateY(0); }
+        header.site.nav-open .nav-links > *:nth-child(1) { transition-delay: 0.06s; }
+        header.site.nav-open .nav-links > *:nth-child(2) { transition-delay: 0.11s; }
+        header.site.nav-open .nav-links > *:nth-child(3) { transition-delay: 0.16s; }
+        header.site.nav-open .nav-links > *:nth-child(4) { transition-delay: 0.21s; }
+        header.site.nav-open .nav-links > *:nth-child(5) { transition-delay: 0.27s; }
+      }
       @media (max-width: 520px) {
         .nav { gap: 10px; }
-        .nav .btn { padding: 10px 15px; font-size: 0.9rem; border-radius: 10px; white-space: nowrap; }
+        .theme-toggle { width: 40px; height: 40px; min-height: 40px; }
+        .nav-burger { width: 40px; height: 40px; min-height: 40px; border-radius: 10px; }
         .logo-word { font-size: 1rem; }
         .logo-word small { letter-spacing: 0.09em; white-space: nowrap; }
         .logo-mark { width: 32px; height: 32px; font-size: 18px; }
@@ -411,23 +471,27 @@
     </style>
   </head>
   <body>
-    <header class="site">
+    <header class="site" id="site-header">
       <div class="wrap nav">
         <a class="logo" href="#top" aria-label="Deskly AI for Real Estate — home">
           <span class="logo-mark">D</span>
           <span class="logo-word">Deskly AI<small>For Real Estate</small></span>
         </a>
-        <nav class="nav-links" aria-label="Page sections">
-          <a href="#watch">Watch it work</a>
+        <nav class="nav-links" id="nav-links" aria-label="Page sections">
+          <a href="#watch">Watch the film</a>
           <a href="#how">How it works</a>
-          <a href="#features">Features</a>
+          <a href="#features">What it does</a>
           <a href="#faq">FAQ</a>
+          <a class="btn nav-cta-mobile" href="mailto:syedzamanhaider8@gmail.com?subject=Live%20demo%20%E2%80%94%20Deskly%20AI%20for%20Real%20Estate">Book my 15-min live demo</a>
         </nav>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
-        <a class="btn" href="mailto:syedzamanhaider8@gmail.com?subject=Live%20demo%20%E2%80%94%20Deskly%20AI%20for%20Real%20Estate">Book a live demo</a>
+        <a class="btn nav-cta" href="mailto:syedzamanhaider8@gmail.com?subject=Live%20demo%20%E2%80%94%20Deskly%20AI%20for%20Real%20Estate">Book my 15-min live demo</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span class="burger-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </header>
 
@@ -750,6 +814,35 @@
             syncToggle();
           });
         }
+
+        /* ---- Mobile nav: animated hamburger menu ---- */
+        var siteHeader = document.getElementById("site-header");
+        var navBurger = document.getElementById("nav-burger");
+        var navLinks = document.getElementById("nav-links");
+        function navIsOpen() { return !!(siteHeader && siteHeader.classList.contains("nav-open")); }
+        function setNav(open) {
+          if (!siteHeader || !navBurger) return;
+          siteHeader.classList.toggle("nav-open", open);
+          navBurger.setAttribute("aria-expanded", open ? "true" : "false");
+          navBurger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+        if (navBurger) {
+          navBurger.addEventListener("click", function () { setNav(!navIsOpen()); });
+        }
+        if (navLinks) {
+          navLinks.addEventListener("click", function (e) {
+            if (e.target && e.target.closest && e.target.closest("a")) setNav(false);
+          });
+        }
+        document.addEventListener("click", function (e) {
+          if (navIsOpen() && siteHeader && !siteHeader.contains(e.target)) setNav(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && navIsOpen()) { setNav(false); if (navBurger) navBurger.focus(); }
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 940 && navIsOpen()) setNav(false);
+        });
 
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
